@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f4f6fa;
+  color: #161d2b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #141821 0%, #1d263b 100%);
+  color: #f8fafc;
+  padding: 18px 28px 16px;
+  position: relative;
+}
+header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2dd4bf 0%, #38bdf8 50%, #6366f1 100%);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.brandLogo {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+header h1 { margin: 0 0 2px; font-size: 26px; letter-spacing: .3px; }
+header .subtitle { margin: 0; color: #b4c2d9; font-size: 13.5px; }
+
+main { padding: 20px 28px; flex: 1; max-width: 860px; width: 100%; margin: 0 auto; }
+
+.dropzone {
+  border: 2px dashed #9db8d6;
+  border-radius: 12px;
+  background: #fff;
+  padding: 22px 18px;
+  text-align: center;
+  transition: border-color .15s, background .15s, opacity .15s;
+}
+.dropzone.dragging { border-color: #4f46e5; background: #eef2ff; }
+.dropzone.locked { opacity: .65; pointer-events: none; }
+.dropzone p { margin: 6px 0; }
+
+button {
+  font: inherit;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #3b5bdb;
+  background: #3b5bdb;
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: default; }
+button:not(:disabled):hover { background: #364fc7; }
+button.secondary { background: #fff; color: #3b5bdb; border-color: #3b5bdb; }
+button.secondary:not(:disabled):hover { background: #eef2ff; }
+button.small { padding: 5px 12px; font-size: 13px; }
+button.danger { background: #b3261e; border-color: #b3261e; }
+button.danger:not(:disabled):hover { background: #cf352e; }
+.actions button + button { margin-left: 8px; }
+
+.path {
+  font-size: 13px;
+  color: #33475e;
+  word-break: break-all;
+  margin: 6px 0 0;
+}
+.path.pending { color: #8a9bb0; font-style: italic; }
+
+.row { display: flex; gap: 16px; align-items: flex-end; margin: 16px 0; }
+.row .grow { flex: 1; }
+.field label {
+  display: block; font-size: 12px; font-weight: 600; color: #5b7189;
+  margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px;
+}
+
+.voiceRow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.voiceRow select {
+  flex: 1 1 240px; min-width: 180px; font: inherit; font-size: 14px;
+  padding: 8px 10px; border-radius: 8px; border: 1px solid #b8cbdf; background: #fff; color: #1c2733;
+}
+#speakerSelect { flex: 1 1 160px; }
+.hint { margin: 6px 0 0; font-size: 12.5px; color: #476282; }
+#previewAudio { display: block; width: 100%; margin-top: 10px; height: 36px; }
+#previewAudio[hidden] { display: none; }
+
+.speedRow { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5b7189; }
+.speedRow input[type="range"] { flex: 1; accent-color: #3b5bdb; cursor: pointer; }
+#speedValue { color: #3b5bdb; font-weight: 700; }
+
+.radios label {
+  text-transform: none; font-size: 15px; font-weight: 400; color: #1c2733;
+  display: inline-block; margin-right: 16px;
+}
+.radios input { margin-right: 5px; }
+
+.resumeBanner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #eef2ff; border: 1px solid #a5b4fc; border-radius: 8px;
+  padding: 9px 14px; font-size: 13px; color: #2b44b8; margin: 12px 0;
+}
+.resumeBanner[hidden] { display: none; }
+
+.actions { margin: 18px 0 6px; }
+
+.bar { height: 14px; background: #dbe5f0; border-radius: 7px; overflow: hidden; }
+#barFill { height: 100%; width: 0%; background: linear-gradient(90deg, #2dd4bf 0%, #38bdf8 50%, #6366f1 100%); transition: width .25s; }
+#statusText { font-size: 13px; color: #33475e; margin: 8px 0 0; min-height: 18px; }
+.timing { font-family: Consolas, "Courier New", monospace; font-size: 13px; color: #3b5bdb; margin: 2px 0 0; }
+
+#log {
+  background: #101820; color: #c9d6e3; border-radius: 10px;
+  padding: 12px 14px; font-size: 12px; line-height: 1.5;
+  height: 168px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+}
+#log:empty { display: none; }
+
+footer { text-align: center; font-size: 12px; color: #8a9bb0; padding: 12px; }

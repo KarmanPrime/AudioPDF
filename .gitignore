@@ -1,0 +1,21 @@
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build artifacts & compiled outputs
+dist/
+backend-dist/
+build/*
+!build/icon.ico
+!build/icon.png
+
+# Large third-party binaries (bundled at release time, not committed to Git)
+resources/ffmpeg/ffmpeg.exe
+voices/*.onnx
+voices/*.onnx.json
+voices/.voices-source.json
+
+# Generated test outputs
+tests/out/

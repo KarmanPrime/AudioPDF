@@ -1,0 +1,14 @@
+FFmpeg bundled with AudioPDF
+============================
+Binary: ffmpeg 9.1-essentials_build (www.gyan.dev), Win64, GPL-enabled build.
+FFmpeg is free software under the terms of the GNU General Public License
+as published by the Free Software Foundation (GPLv2 or later, depending on
+the build options), with additional terms for its optional external libraries.
+
+Your rights to use, study, copy and modify FFmpeg are governed by the GPL;
+if you redistribute AudioPDF, you must comply with the GPL for the FFmpeg
+binary as required by its licence (see https://ffmpeg.org/legal.html).
+
+Full licence text and source: https://ffmpeg.org/legal.html / https://www.ffmpeg.org/
+Static build source: https://www.gyan.dev/ffmpeg/builds/
+This file is included for attribution only; it is not legal advice.

@@ -1,0 +1,70 @@
+{
+  "name": "audiopdf",
+  "version": "0.3.0",
+  "description": "AudioPDF - English PDF/EPUB to MP3/M4B audiobook converter",
+  "main": "main.js",
+  "author": "AudioPDF",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": ".venv\\Scripts\\python.exe -m unittest discover -s tests -p \"test_*.py\" -v",
+    "build:backend": "python_engine\\build_backend.cmd",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.audiopdf.app",
+    "productName": "AudioPDF",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist/AudioPDFBackend",
+        "to": "backend"
+      },
+      {
+        "from": "voices",
+        "to": "voices",
+        "filter": [
+          "catalog.json",
+          "en_US-lessac-medium.onnx",
+          "en_US-lessac-medium.onnx.json",
+          "en_US-amy-medium.onnx",
+          "en_US-amy-medium.onnx.json",
+          "en_US-ryan-medium.onnx",
+          "en_US-ryan-medium.onnx.json"
+        ]
+      },
+      {
+        "from": "resources/ffmpeg",
+        "to": "ffmpeg"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "AudioPDF",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
